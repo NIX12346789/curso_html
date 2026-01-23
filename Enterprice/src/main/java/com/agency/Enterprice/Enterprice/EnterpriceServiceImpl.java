@@ -7,8 +7,6 @@ import org.springframework.beans.BeanWrapper;
 import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.stereotype.Service;
 
-import com.fasterxml.jackson.databind.PropertyName;
-
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,11 +23,6 @@ public class EnterpriceServiceImpl implements EnterpriceService {
 
     public Enterprice save(Enterprice enterprice){
         try {
-            //Validar Ruc solo Peru
-            // if (!EnterpriceUtils.isValidRuc(enterprice.getDocumentNumber())) {
-            //     throw new IllegalArgumentException("Ruc Invalido " + enterprice.getDocumentNumber());
-            // }
-
             enterprice = enterpriceRepository.save(enterprice);
             return enterprice;
 
@@ -40,11 +33,9 @@ public class EnterpriceServiceImpl implements EnterpriceService {
 
     private static final Set<String> NON_EDITABLE_FIELDS = Set.of(
         "idEnterprice",
-        // "documentNumber",
         "isMain",
         "enterPriceReference",
         "photo"
-        //campos no editables
     );
 
     public Enterprice update(Long id, Enterprice updateEnterprice) {

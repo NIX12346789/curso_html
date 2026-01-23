@@ -7,8 +7,6 @@ import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.CascadeType;
 
-// import com.fasterxml.jackson.annotation.JsonProperty;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -35,7 +33,6 @@ public class Enterprice {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "id_enterprice")
-    // @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long idEnterprice;
 
     @NotBlank(message = "El nombre de la empresa no puede estar vacio")
@@ -47,23 +44,20 @@ public class Enterprice {
     private String documentType;
 
     @NotBlank(message = "El Numero de documento no puede estar vacio")
-    @Column(name = "domument_number", nullable = false, unique = true)
-    // @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    @Column(name = "document_number", nullable = false, unique = true)
     private String documentNumber;
 
     @NotBlank(message = "El representante legal no puede estar vacio")
     @Column(name = "legal_representative")
-    private String LegalRepresentative;
+    private String legalRepresentative;
 
     @Column(name = "legal_name")
     private String legalName;
 
     @Column(name = "is_main")
-    // @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Boolean isMain;
 
     @Column(name = "enterprice_reference")
-    // @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long idEnterpriceReference;
 
     @Column(name = "country")
@@ -72,7 +66,7 @@ public class Enterprice {
     @Column(name = "address")
     private String address;
 
-    @Pattern(regexp = "^[+]?[0-9]{9,15}$", message = "Formato de teléfono inválido")
+    @Pattern(regexp = "^[+]?\\d{9,15}$", message = "Formato de teléfono inválido")
     @Column(name = "phone")
     private String phone;
 
@@ -91,7 +85,6 @@ public class Enterprice {
     private Double longitude;
 
     @Column(name = "photo")
-    // @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String photo;
 
     @Column(name = "slogan")
