@@ -15,7 +15,7 @@ import com.agency.LinkDomain.Category.Category;
 public class LinkEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_link")
     private Long idLink;
 
@@ -37,6 +37,6 @@ public class LinkEntity {
 
     @ManyToOne
     @JoinColumn(name = "id_category", nullable = false)
-    private Category Category;
+    private Category category;
 
 }

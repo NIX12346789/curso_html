@@ -26,17 +26,7 @@ public class LinkUserController {
     private final Codes codes = new Codes();
     private final Messages messages = new Messages();
 
-    @PostMapping("/save")
-    public ResponseEntity<?> save(@RequestBody LinkUser linkUser) {
-        try {
-            LinkUser res = linkUserService.save(linkUser);
-            // Usamos el método estático success con 3 parámetros
-            return ResponseUtils.success(codes.created(), messages.created(), res);
-        } catch (Exception e) {
-            // Usamos el método estático error con 2 parámetros (mensaje + excepción)
-            return ResponseUtils.error(codes.error(), messages.error() + e.getMessage());
-        }
-    }
+    
     @PostMapping("/create/{idUser}/{idLink}")
     public ResponseEntity<?> createLinkToUser(
             @PathVariable("idUser") long idUser,

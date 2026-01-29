@@ -24,16 +24,7 @@ public class LinkUserServiceImpl implements LinkUserService{
     private final UserService userService;
     private final LinkService linkService;
     
-    @Transactional
-    @Override
-    public LinkUser save(LinkUser linkUser){
-        try {
-            linkUser = linkUserRepository.save(linkUser);
-            return linkUser;
-        } catch (Exception e) {
-            throw new RuntimeException(e.getMessage());
-        }
-    }
+    
     @Transactional
     @Override
     public boolean createLinkToUser(long idUser, long idLink)
@@ -49,13 +40,44 @@ public class LinkUserServiceImpl implements LinkUserService{
             {
                 throw new RuntimeException("Error al obtener link con id: " + idLink);
             }
+            if(linkUserRepository.existsByUserAndLink(idUser, idLink))
+            {
+                return true;
+            }
             LinkUser newLinkUser = new LinkUser();
             newLinkUser.setLink(link);
             newLinkUser.setUser(user);
+            
             linkUserRepository.save(newLinkUser);
             return true;
         } catch (Exception e) {
             throw new RuntimeException("Error al asignar link: " + e.getMessage(), e);
+        }
+    }
+    @Transactional
+    @Override
+    public boolean deleteLinkToUser(long idUser, long idLink)
+    {
+        try {
+            UserEntity user = userService.getUserByIdUser(idUser);
+            if(user == null)
+            {
+                throw new RuntimeException("Error al obtener usuario con id: " + idUser);
+            }
+            LinkEntity link = linkService.getLinkByIdEntity(idLink);
+            if(link == null)
+            {
+                throw new RuntimeException("Error al obtener link con id: " + idLink);
+            }
+            if(!linkUserRepository.existsByUserAndLink(idUser, idLink))
+            {
+                throw new RuntimeException("No existe la relacion entre el link y el usuario.");
+                
+            }
+            linkUserRepository.deleteByIdUserAndIdLink(idUser, idLink);
+            return true;
+        } catch (Exception e) {
+            throw new RuntimeException("Error al eliminar link: " + e.getMessage(), e);
         }
     }
     

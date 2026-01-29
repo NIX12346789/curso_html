@@ -31,7 +31,7 @@ public class CategoryController {
     @PostMapping("/save")
     public ResponseEntity<?> save(@RequestBody CategoryDto categoryDto) {
         try {
-            Category res = categoryService.save(categoryDto);
+            boolean res = categoryService.save(categoryDto);
             return ResponseUtils.success(codes.created(), messages.created(), res);
         } catch (Exception e) {
             return ResponseUtils.error(codes.error(), messages.error() + ": " + e.getMessage());

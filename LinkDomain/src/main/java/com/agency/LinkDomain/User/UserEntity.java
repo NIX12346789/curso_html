@@ -26,7 +26,7 @@ import lombok.NoArgsConstructor;
 @Table(name = "t_user")
 public class UserEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_user")
     private Long idUser;
 

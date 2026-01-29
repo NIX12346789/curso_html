@@ -1,9 +1,14 @@
 package com.agency.LinkDomain.Category;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.agency.LinkDomain.Category.Dto.CategoryDto;
+import com.agency.LinkDomain.Link.LinkEntity;
+import com.agency.LinkDomain.Link.Dto.LinkDto;
+import com.agency.LinkDomain.User.UserEntity;
 
 import lombok.RequiredArgsConstructor;
 
@@ -16,9 +21,10 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Transactional
     @Override
-    public Category save(CategoryDto categoryDto) {
+    public boolean save(CategoryDto categoryDto) {
         try {
-            return categoryRepository.save(categoryUtils.convertCategoryDtoToEntity(categoryDto));
+            categoryRepository.save(categoryUtils.convertCategoryDtoToEntity(categoryDto));
+            return true;
         } catch (Exception e) {
             throw new RuntimeException("Error al guardar la categoría: " + e.getMessage(), e);
         }
@@ -54,5 +60,14 @@ public class CategoryServiceImpl implements CategoryService {
         } catch (Exception e) {
             throw new RuntimeException("Error al actualizar la categoría: " + e.getMessage(), e);
         }
+    }
+    @Transactional
+    @Override
+    public List<CategoryDto> getAllCategory(){
+        List<Category> listCategories = categoryRepository.findAll();
+        if(!listCategories.isEmpty()){
+             throw new RuntimeException("No se encontraron registros de categorías en la base de datos.");
+        }
+        return null;
     }
 }

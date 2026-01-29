@@ -17,10 +17,10 @@ public class UserServiceImpl implements UserService {
 
     @Transactional
     @Override
-    public UserEntity save(UserEntity user) {
+    public Boolean save(UserEntity user) {
         try {
-            user = userRepository.save(user);
-            return user;
+            userRepository.save(user);
+            return true;
         } catch (Exception e) {
             throw new RuntimeException(e.getMessage());
         }

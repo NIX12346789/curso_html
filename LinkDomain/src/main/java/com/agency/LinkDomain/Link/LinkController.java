@@ -15,7 +15,7 @@ import java.util.List;
 @RequestMapping("api/v1/link")
 @RequiredArgsConstructor
 public class LinkController {
-    
+
     private final LinkService linkService;
     private final Codes codes = new Codes();
     private final Messages messages = new Messages();
@@ -23,7 +23,7 @@ public class LinkController {
     @PostMapping("/save")
     public ResponseEntity<?> save(@RequestBody LinkDto link) {
         try {
-            LinkEntity res = linkService.save(link);
+            Boolean res = linkService.save(link);
             return ResponseUtils.success(codes.created(), messages.created(), res);
         } catch (Exception e) {
             return ResponseUtils.error(codes.error(), messages.error() + e.getMessage());
@@ -50,21 +50,23 @@ public class LinkController {
             return ResponseUtils.error(codes.error(), messages.error() + ": " + e.getMessage());
         }
     }
-    @GetMapping("/get/all/link/to/one/user/{idUsuario}")
-    public ResponseEntity<?> getAllLinkToOneUser(@PathVariable("idUsuario") Long idUsuario){
-        try{
-            List<LinkDto> link = linkService.getAllLinkToOneUser(idUsuario);
-            return ResponseUtils.success(codes.ok(), messages.updated(), link);
-        }catch (Exception e){
-            return ResponseUtils.error(codes.error(), messages.error() + e.getMessage());
+    @PutMapping("/update/link/and/category")
+    public ResponseEntity<?> updateLinkAndCategory(@RequestBody LinkDto linkDto) {
+
+        try {
+            Boolean res = linkService.updateLinkAndCategory(linkDto);
+            return ResponseUtils.success(codes.ok(), messages.updated(), res);
+        } catch (Exception e) {
+            return ResponseUtils.error(codes.error(), messages.error() + ": " + e.getMessage());
         }
     }
-    @DeleteMapping("/delete/{idLink}")
-    public ResponseEntity<?> deleteLink(@PathVariable("idLink") Long idLink){
-        try{
-            Boolean res = linkService.deleteLink(idLink);
-            return ResponseUtils.success(codes.ok(), messages.deleted(), res);
-        }catch (Exception e){
+
+    @GetMapping("/get/all/link/to/one/user/{idUsuario}")
+    public ResponseEntity<?> getAllLinkToOneUser(@PathVariable("idUsuario") Long idUsuario) {
+        try {
+            List<LinkDto> link = linkService.getAllLinkToOneUser(idUsuario);
+            return ResponseUtils.success(codes.ok(), messages.updated(), link);
+        } catch (Exception e) {
             return ResponseUtils.error(codes.error(), messages.error() + e.getMessage());
         }
     }

@@ -19,7 +19,7 @@ import lombok.NoArgsConstructor;
 @Table(name = "t_rol")
 public class Rol {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_rol")
     private Long id_rol;
     

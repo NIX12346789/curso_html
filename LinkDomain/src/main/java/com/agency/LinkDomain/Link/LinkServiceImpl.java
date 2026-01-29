@@ -29,29 +29,22 @@ public class LinkServiceImpl implements LinkService {
 
     @Transactional
     @Override
-    public LinkEntity save(LinkDto linkDto) {
-        try {
-            // 1️⃣ Validar categoría
-            Category category = categoryService.getCategoryByIdEntity(linkDto.getIdCategory());
-            if (category == null) {
-                throw new RuntimeException("No se encontró la categoría con id: " + linkDto.getIdCategory());
-            }
-
-            // 2️⃣ Crear nuevo link (no debería llamarse existingLink)
-            LinkEntity newLink = new LinkEntity();
-            newLink.setLinkName(linkDto.getLinkName());
-            newLink.setObs(linkDto.getObs());
-            newLink.setUrl(linkDto.getUrl());
-            newLink.setCategory(category);
-            newLink.setLinkUserName(linkDto.getLinkUserName());
-            newLink.setLinkPassword(linkDto.getLinkPassword());
-
-            // 3️⃣ Guardar y devolver el resultado
-            return linkRepository.save(newLink);
-
-        } catch (Exception e) {
-            throw new RuntimeException("Error al guardar el link: " + e.getMessage(), e);
+    public Boolean save(LinkDto linkDto) {
+        Category category = categoryService.getCategoryByIdEntity(linkDto.getIdCategory());
+        if (category == null) {
+            throw new RuntimeException("No se encontró la categoría con id: " + linkDto.getIdCategory());
         }
+
+        LinkEntity newLink = new LinkEntity();
+        newLink.setLinkName(linkDto.getLinkName());
+        newLink.setObs(linkDto.getObs());
+        newLink.setUrl(linkDto.getUrl());
+        newLink.setCategory(category);
+        newLink.setLinkUserName(linkDto.getLinkUserName());
+        newLink.setLinkPassword(linkDto.getLinkPassword());
+
+        linkRepository.save(newLink);
+        return true;
     }
 
 
@@ -72,7 +65,7 @@ public class LinkServiceImpl implements LinkService {
 
     @Transactional
     @Override
-    public Boolean updateLink(LinkDto linkDto) {
+    public Boolean updateLinkAndCategory(LinkDto linkDto) {
         try {
             Category category = categoryService.getCategoryByIdEntity(linkDto.getIdCategory());
             if (category == null) {
@@ -89,6 +82,29 @@ public class LinkServiceImpl implements LinkService {
             existingLink.setObs(linkDto.getObs());
             existingLink.setUrl(linkDto.getUrl());
             existingLink.setCategory(category);
+            existingLink.setLinkUserName(linkDto.getLinkUserName());
+            existingLink.setLinkPassword(linkDto.getLinkPassword());
+
+            linkRepository.save(existingLink);
+            return true;
+        } catch (Exception e) {
+            throw new RuntimeException("Error al actualizar el link: " + e.getMessage(), e);
+        }
+    }
+    
+    @Transactional
+    @Override
+    public Boolean updateLink(LinkDto linkDto) {
+        try {
+            LinkEntity existingLink = linkRepository.findById(linkDto.getIdLink()).orElse(null);
+            if (existingLink == null) {
+                throw new RuntimeException("No se encontró el link con id: " + linkDto.getIdLink());
+            }
+
+            // Actualizar los campos
+            existingLink.setLinkName(linkDto.getLinkName());
+            existingLink.setObs(linkDto.getObs());
+            existingLink.setUrl(linkDto.getUrl());
             existingLink.setLinkUserName(linkDto.getLinkUserName());
             existingLink.setLinkPassword(linkDto.getLinkPassword());
 

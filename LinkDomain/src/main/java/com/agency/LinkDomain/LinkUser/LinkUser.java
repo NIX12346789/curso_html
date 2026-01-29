@@ -1,4 +1,6 @@
 package com.agency.LinkDomain.LinkUser;
+import java.time.LocalDateTime;
+
 import com.agency.LinkDomain.Link.LinkEntity;
 import com.agency.LinkDomain.User.UserEntity;
 
@@ -16,7 +18,7 @@ import lombok.NoArgsConstructor;
 public class LinkUser {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_link_user")
     private Long idLinkUser;
 
@@ -27,6 +29,12 @@ public class LinkUser {
     @ManyToOne
     @JoinColumn(name = "id_user", nullable = false)
     private UserEntity user;
+    
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt = LocalDateTime.now();
 
 }
 
