@@ -56,29 +56,13 @@ public class LinkUserServiceImpl implements LinkUserService{
     }
     @Transactional
     @Override
-    public boolean deleteLinkToUser(long idUser, long idLink)
-    {
-        try {
-            UserEntity user = userService.getUserByIdUser(idUser);
-            if(user == null)
-            {
-                throw new RuntimeException("Error al obtener usuario con id: " + idUser);
-            }
-            LinkEntity link = linkService.getLinkByIdEntity(idLink);
-            if(link == null)
-            {
-                throw new RuntimeException("Error al obtener link con id: " + idLink);
-            }
-            if(!linkUserRepository.existsByUserAndLink(idUser, idLink))
-            {
-                throw new RuntimeException("No existe la relacion entre el link y el usuario.");
-                
-            }
-            linkUserRepository.deleteByIdUserAndIdLink(idUser, idLink);
-            return true;
-        } catch (Exception e) {
-            throw new RuntimeException("Error al eliminar link: " + e.getMessage(), e);
+    public void deleteLinkToUser(long idUser, long idLink) {
+
+        if (!linkUserRepository.existsByUserAndLink(idUser, idLink)) {
+            throw new RuntimeException("No existe la relación entre el usuario y el link");
         }
+
+        linkUserRepository.deleteByIdUserAndIdLink(idUser, idLink);
     }
     
 

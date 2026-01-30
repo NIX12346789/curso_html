@@ -3,6 +3,7 @@ package com.agency.LinkDomain.LinkUser;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -44,5 +45,13 @@ public class LinkUserController {
                     .badRequest()
                     .body("Error al asignar link: " + e.getMessage());
         }
+    }
+    @DeleteMapping("/delete/{idUser}/{idLink}")
+    public ResponseEntity<Void> deleteLinkToUser(
+            @PathVariable long idUser,
+            @PathVariable long idLink) {
+
+        linkUserService.deleteLinkToUser(idUser, idLink);
+        return ResponseEntity.noContent().build();
     }
 }
