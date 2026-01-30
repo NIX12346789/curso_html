@@ -135,9 +135,7 @@ public class LinkServiceImpl implements LinkService {
         if (user == null) {
                 throw new RuntimeException("Error al obtener el usuario con id: " + idUser);
             }
-        if(user.getRoles().stream().noneMatch(role -> role.getName().equals("ADMIN"))){
-            throw new RuntimeException("El usuario con id: " + idUser + " no tiene permisos de administrador.");
-        }
+        
 
         List<LinkEntity> listLink = linkRepository.findAllLinkToAdmin(idUser, idCategory);
         if(listLink.isEmpty()){

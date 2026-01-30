@@ -30,7 +30,7 @@ public class LinkController {
         }
     }
 
-    @GetMapping("/getLinkById/{id}")
+    @GetMapping("/get/link/by/id/{id}")
     public ResponseEntity<?> getLinkById(@PathVariable Long id) {
         try {
             LinkDto link = linkService.getLinkById(id);

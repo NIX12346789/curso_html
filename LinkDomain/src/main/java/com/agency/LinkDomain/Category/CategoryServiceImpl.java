@@ -67,7 +67,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public List<CategoryDto> getAllCategory(){
         List<Category> listCategories = categoryRepository.findAll();
-        if(!listCategories.isEmpty()){
+        if(listCategories.isEmpty()){
              throw new RuntimeException("No se encontraron registros de categorías en la base de datos.");
         }
         return categoryUtils.convertListCategoryDto(listCategories);
