@@ -61,10 +61,19 @@ public class LinkController {
         }
     }
 
-    @GetMapping("/get/all/link/to/one/user/{idUsuario}")
-    public ResponseEntity<?> getAllLinkToOneUser(@PathVariable("idUsuario") Long idUsuario) {
+    @GetMapping("/get/all/link/to/one/user/{idUsuario}/{idCategory}")
+    public ResponseEntity<?> getAllLinkToOneUser(@PathVariable("idUsuario") Long idUsuario, @PathVariable("idCategory") Long idCategory) {
         try {
-            List<LinkDto> link = linkService.getAllLinkToOneUser(idUsuario);
+            List<LinkDto> link = linkService.getAllLinkToOneUser(idUsuario, idCategory);
+            return ResponseUtils.success(codes.ok(), messages.updated(), link);
+        } catch (Exception e) {
+            return ResponseUtils.error(codes.error(), messages.error() + e.getMessage());
+        }
+    }
+    @GetMapping("/get/all/link/to/admin/{idUsuario}/{idCategory}")
+    public ResponseEntity<?> getAllLinkToAdmin(@PathVariable("idUsuario") Long idUsuario, @PathVariable("idCategory") Long idCategory) {
+        try {
+            List<LinkDto> link = linkService.getAllLinkToAdmin(idUsuario, idCategory);
             return ResponseUtils.success(codes.ok(), messages.updated(), link);
         } catch (Exception e) {
             return ResponseUtils.error(codes.error(), messages.error() + e.getMessage());

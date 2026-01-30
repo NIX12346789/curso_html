@@ -116,17 +116,35 @@ public class LinkServiceImpl implements LinkService {
     }
     @Transactional
     @Override
-    public List<LinkDto> getAllLinkToOneUser(long idUser){
+    public List<LinkDto> getAllLinkToOneUser(long idUser, long idCategory){
         UserEntity user = userService.getUserByIdUser(idUser);
         if (user == null) {
                 throw new RuntimeException("Error al obtener el usuario con id: " + idUser);
             }
 
-        List<LinkEntity> listLink = linkRepository.findAllLinkToOneUser(idUser);
+        List<LinkEntity> listLink = linkRepository.findAllLinkToOneUser(idUser, idCategory);
         if(listLink.isEmpty()){
             throw new RuntimeException("No se encontraron registros de links en la base de datos.");
         }
         return linkUtils.convertListLinkDto(listLink);
     }
+    @Transactional
+    @Override
+    public List<LinkDto> getAllLinkToAdmin(long idUser, long idCategory){
+        UserEntity user = userService.getUserByIdUser(idUser);
+        if (user == null) {
+                throw new RuntimeException("Error al obtener el usuario con id: " + idUser);
+            }
+        if(user.getRoles().stream().noneMatch(role -> role.getName().equals("ADMIN"))){
+            throw new RuntimeException("El usuario con id: " + idUser + " no tiene permisos de administrador.");
+        }
+
+        List<LinkEntity> listLink = linkRepository.findAllLinkToAdmin(idUser, idCategory);
+        if(listLink.isEmpty()){
+            throw new RuntimeException("No se encontraron registros de links en la base de datos.");
+        }
+        return linkUtils.convertListLinkDto(listLink);
+    }
+    
 }
 
