@@ -8,9 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.agency.LinkDomain.Category.Category;
 import com.agency.LinkDomain.Category.CategoryService;
 import com.agency.LinkDomain.Link.Dto.LinkDto;
-import com.agency.LinkDomain.LinkUser.LinkUserRepository;
-import com.agency.LinkDomain.LinkUser.LinkUserService;
-import com.agency.LinkDomain.User.*;
+
 
 import io.swagger.v3.oas.models.links.Link;
 import jakarta.persistence.EntityNotFoundException;
@@ -25,7 +23,6 @@ public class LinkServiceImpl implements LinkService {
     private final LinkRepository linkRepository;
     private final LinkUtils linkUtils;
     private final CategoryService categoryService;
-    private final UserService userService;
 
     @Transactional
     @Override
@@ -114,35 +111,8 @@ public class LinkServiceImpl implements LinkService {
             throw new RuntimeException("Error al actualizar el link: " + e.getMessage(), e);
         }
     }
-    @Transactional
-    @Override
-    public List<LinkDto> getAllLinkToOneUser(long idUser, long idCategory){
-        UserEntity user = userService.getUserByIdUser(idUser);
-        if (user == null) {
-                throw new RuntimeException("Error al obtener el usuario con id: " + idUser);
-            }
-
-        List<LinkEntity> listLink = linkRepository.findAllLinkToOneUser(idUser, idCategory);
-        if(listLink.isEmpty()){
-            throw new RuntimeException("No se encontraron registros de links en la base de datos.");
-        }
-        return linkUtils.convertListLinkDto(listLink);
-    }
-    @Transactional
-    @Override
-    public List<LinkDto> getAllLinkToAdmin(long idUser, long idCategory){
-        UserEntity user = userService.getUserByIdUser(idUser);
-        if (user == null) {
-                throw new RuntimeException("Error al obtener el usuario con id: " + idUser);
-            }
-        
-
-        List<LinkEntity> listLink = linkRepository.findAllLinkToAdmin(idUser, idCategory);
-        if(listLink.isEmpty()){
-            throw new RuntimeException("No se encontraron registros de links en la base de datos.");
-        }
-        return linkUtils.convertListLinkDto(listLink);
-    }
+    
+    
     
 }
 

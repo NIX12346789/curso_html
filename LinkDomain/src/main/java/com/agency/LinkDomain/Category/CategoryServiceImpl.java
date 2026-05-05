@@ -8,8 +8,6 @@ import org.springframework.transaction.annotation.Transactional;
 import com.agency.LinkDomain.Category.Dto.CategoryDto;
 import com.agency.LinkDomain.Link.LinkEntity;
 import com.agency.LinkDomain.Link.Dto.LinkDto;
-import com.agency.LinkDomain.User.UserEntity;
-import com.agency.LinkDomain.User.UserService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -19,7 +17,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
     private final CategoryUtils categoryUtils; // Inyectamos el utilitario como bean
-    private final UserService userService;
+    
 
     @Transactional
     @Override
@@ -72,18 +70,5 @@ public class CategoryServiceImpl implements CategoryService {
         }
         return categoryUtils.convertListCategoryDto(listCategories);
     }
-    @Transactional
-    @Override
-    public List<CategoryDto> getAllCategoryToOneUser(long idUser){
-        UserEntity user = userService.getUserByIdUser(idUser);
-        if (user == null) {
-                throw new RuntimeException("Error al obtener el usuario con id: " + idUser);
-            }
-
-        List<Category> listCategories = categoryRepository.findAllCategoryToOneUser(idUser);
-        if(listCategories.isEmpty()){
-            throw new RuntimeException("No se encontraron registros de categorías en la base de datos.");
-        }
-        return categoryUtils.convertListCategoryDto(listCategories);
-    }
+    
 }

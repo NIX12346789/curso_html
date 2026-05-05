@@ -60,22 +60,6 @@ public class CategoryController {
             return ResponseUtils.error(codes.error(), messages.error() + ": " + e.getMessage());
         }
     }
-    @GetMapping("/get/all/category/to/one/user/{idUser}")
-    public ResponseEntity<?> getAllCategoryToOneUser(@PathVariable Long idUser) {
-        try {
-            List<CategoryDto> listCategory = categoryService.getAllCategoryToOneUser(idUser);
-            return ResponseUtils.success(codes.ok(), messages.ok(), listCategory);
-        } catch (Exception e) {
-            return ResponseUtils.error(codes.error(), messages.error() + ": " + e.getMessage());
-        }
-    }
-    @GetMapping("/get/all/category")
-    public ResponseEntity<?> getAllCategory() {
-        try {
-            List<CategoryDto> listCategory = categoryService.getAllCategory();
-            return ResponseUtils.success(codes.ok(), messages.ok(), listCategory);
-        } catch (Exception e) {
-            return ResponseUtils.error(codes.error(), messages.error() + ": " + e.getMessage());
-        }
-    }
+    
+    
 }

@@ -9,6 +9,5 @@ public interface CategoryService {
     Category getCategoryByIdEntity(long idCategory);
     Boolean updateCategory(CategoryDto category);
     List<CategoryDto> getAllCategory();
-    List<CategoryDto> getAllCategoryToOneUser(long idUser);
 
 }
