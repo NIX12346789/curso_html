@@ -111,7 +111,20 @@ public class LinkServiceImpl implements LinkService {
             throw new RuntimeException("Error al actualizar el link: " + e.getMessage(), e);
         }
     }
-    
+    @Transactional
+    @Override
+    public Boolean deleteLink(long idLink) {
+        try {
+            LinkEntity link = linkRepository.findById(idLink)
+                    .orElseThrow(() -> new RuntimeException("Link no encontrado con id: " + idLink));
+
+            linkRepository.delete(link);
+            return true;
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error al eliminar el link: " + e.getMessage(), e);
+        }
+    }
     
     
 }

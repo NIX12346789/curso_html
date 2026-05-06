@@ -60,24 +60,15 @@ public class LinkController {
             return ResponseUtils.error(codes.error(), messages.error() + ": " + e.getMessage());
         }
     }
-
-    @GetMapping("/get/all/link/to/one/user/{idUsuario}/{idCategory}")
-    public ResponseEntity<?> getAllLinkToOneUser(@PathVariable("idUsuario") Long idUsuario, @PathVariable("idCategory") Long idCategory) {
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> delete(@PathVariable Long id) {
         try {
-            List<LinkDto> link = linkService.getAllLinkToOneUser(idUsuario, idCategory);
-            return ResponseUtils.success(codes.ok(), messages.updated(), link);
+            Boolean res = linkService.deleteLink(id);
+            return ResponseUtils.success(codes.ok(), messages.deleted(), res);
         } catch (Exception e) {
-            return ResponseUtils.error(codes.error(), messages.error() + e.getMessage());
+            return ResponseUtils.error(codes.error(), messages.error() + ": " + e.getMessage());
         }
     }
-    @GetMapping("/get/all/link/to/admin/{idUsuario}/{idCategory}")
-    public ResponseEntity<?> getAllLinkToAdmin(@PathVariable("idUsuario") Long idUsuario, @PathVariable("idCategory") Long idCategory) {
-        try {
-            List<LinkDto> link = linkService.getAllLinkToAdmin(idUsuario, idCategory);
-            return ResponseUtils.success(codes.ok(), messages.updated(), link);
-        } catch (Exception e) {
-            return ResponseUtils.error(codes.error(), messages.error() + e.getMessage());
-        }
-    }
+    
 
 }

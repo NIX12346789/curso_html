@@ -60,6 +60,14 @@ public class CategoryController {
             return ResponseUtils.error(codes.error(), messages.error() + ": " + e.getMessage());
         }
     }
-    
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> delete(@PathVariable Long id) {
+        try {
+            Boolean res = categoryService.deleteCategory(id);
+            return ResponseUtils.success(codes.ok(), messages.deleted(), res);
+        } catch (Exception e) {
+            return ResponseUtils.error(codes.error(), messages.error() + ": " + e.getMessage());
+        }
+    }
     
 }

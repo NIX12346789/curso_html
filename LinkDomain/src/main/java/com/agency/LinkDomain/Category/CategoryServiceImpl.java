@@ -63,12 +63,18 @@ public class CategoryServiceImpl implements CategoryService {
     }
     @Transactional
     @Override
-    public List<CategoryDto> getAllCategory(){
-        List<Category> listCategories = categoryRepository.findAll();
-        if(listCategories.isEmpty()){
-             throw new RuntimeException("No se encontraron registros de categorías en la base de datos.");
+    public Boolean deleteCategory(Long idCategory) {
+        try {
+            Category category = categoryRepository.findById(idCategory)
+                    .orElseThrow(() -> new RuntimeException("Categoría no encontrada con id " + idCategory));
+
+            categoryRepository.delete(category);
+            return true;
+
+        } catch (Exception e) {
+            throw new RuntimeException("Error al eliminar la categoría: " + e.getMessage(), e);
         }
-        return categoryUtils.convertListCategoryDto(listCategories);
     }
+    
     
 }

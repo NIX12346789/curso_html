@@ -10,6 +10,7 @@ public interface LinkService{
     LinkEntity getLinkByIdEntity(long idLink);
     Boolean updateLinkAndCategory(LinkDto linkDto);
     Boolean updateLink(LinkDto link);
+    Boolean deleteLink(long idLink);
 
     //Listar link
     //List<LinkDto> getAllLinkToOneCatego
